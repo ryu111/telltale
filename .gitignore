@@ -18,3 +18,6 @@ node_modules/
 .worktrees/
 docs/參考/*.mp4
 graphify-out/
+
+# macOS
+.DS_Store
