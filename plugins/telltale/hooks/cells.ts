@@ -16,7 +16,7 @@ export type Cell = {
   updatedAt: number;
   steps: Step[];
   dismissed?: true;
-  collapsed?: true; // ticket 17: onRow toggles this for a running cell
+  collapsed?: boolean; // ticket 17: onRow toggles this for a running cell
   listed?: true; // ticket 32: `$.agent.list()` has named this cell at least once (SDD §2.8)
 };
 

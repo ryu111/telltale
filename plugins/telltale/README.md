@@ -63,7 +63,7 @@ v0.2 adds a sub-vocabulary for the `agents` panel:
 Pasted verbatim from `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1 claude plugin validate --strict plugins/telltale` (run at the repo root) — this is the whole static surface telltale is allowed to reach:
 
 ```text
-register.tsx hooks: session.start, ui.render{component=AbovePrompt}, ui.render{component=Pane}, ui.message, command.run{command=telltale}, turn.start, turn.step, turn.complete, ui.render{component=Spinner}, session.receive{origin has {kind=task-notification}}
+register.tsx hooks: session.start, ui.render{component=AbovePrompt} (default matcher key: plugin), ui.render{component=Pane} (default matcher key: plugin), ui.message, command.run{command=telltale}, turn.start, turn.step, turn.complete, ui.render{component=Spinner}, session.receive{origin has {kind=task-notification}}
 register.tsx calls: $.agent.list, $.clock.every, $.clock.now, $.command.register, $.env.get, $.session.id, $.store.delete, $.store.get, $.store.keys, $.store.set, $.ui.close (via applyEdge), $.ui.invalidate, $.ui.open, $.ui.resolve
 ```
 
