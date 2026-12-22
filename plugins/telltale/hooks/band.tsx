@@ -6,7 +6,7 @@
 
 import type { ClientSurface } from "claude-code";
 import { hitCell, isClick, resolveTitleClick, rowsOf, TITLE_RESERVE, buttonStrip, type CellRowSpan } from "./hit";
-import type { BandPanel, BandProps } from "./hit";
+import type { BandPanel, BandProps, ButtonStrip } from "./hit";
 import { MIN_COLUMNS } from "./layout";
 import type { Tone } from "./panel";
 import { displayWidth, fit } from "./width";
@@ -215,6 +215,7 @@ const buildRows = (
   let nextCam: Record<string, CameraState> = {};
   for (const panel of props.panels) {
     const titleY = titleRowOf[panel.id];
+    if (titleY === undefined) continue; // rowsOf covers every panel in props; this only narrows the type
     // Ticket 24: a panel with `buttons` draws the strip when it fits
     // (`buttonStrip` returns null on a too-narrow row — SDD §2.8: draw the
     // whole strip or none of it), otherwise this title row is unchanged.

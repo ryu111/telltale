@@ -117,3 +117,32 @@ test("runTelltale (pure): agents edge from auto to right reports auto → right"
   expect(r.text).toBe("agents edge: auto → right");
   expect(r.writes).toEqual({ "edge.agents": "right" });
 });
+
+test("a surface without Client (mobile, vscode): both sites pass through, and its Pane does not blank the terminal's band", async () => {
+  const eng = await boot();
+  for (const surface of ["mobile", "vscode"]) {
+    for (const component of ["AbovePrompt", "Pane"]) {
+      const tree = await eng.fire("ui.render", {
+        surface,
+        component,
+        requestId: `${surface}-${component}`,
+        viewport: { columns: 100, rows: 40 },
+        props: { hasSurvey: false, isWorking: false, maxRows: 14, placement: "dock", scroll: { offset: 0, bodyRows: 30 } },
+      });
+      expect(clientOf(tree)).toBeNull();
+    }
+  }
+  expect(panelIds(await renderAbove(eng))).toEqual(["agents", "hello"]); // paneSeen untouched
+});
+
+test("desktop has Client, so it still draws", async () => {
+  const eng = await boot();
+  const tree = await eng.fire("ui.render", {
+    surface: "desktop",
+    component: "AbovePrompt",
+    requestId: "d1",
+    viewport: { columns: 100, rows: 40 },
+    props: { hasSurvey: false, isWorking: false, maxRows: 14, scroll: { offset: 0, bodyRows: 13 } },
+  });
+  expect(panelIds(tree)).toEqual(["agents", "hello"]);
+});

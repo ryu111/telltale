@@ -5,4 +5,5 @@ import { agents } from "./agents";
 import { clock } from "./clock";
 import { hello } from "./hello";
 
-export const PANELS: readonly Panel[] = [agents, hello, clock];
+// Each panel has its own data type; the registry erases it (data round-trips through JSON in $.store).
+export const PANELS: readonly Panel<any>[] = [agents, hello, clock];

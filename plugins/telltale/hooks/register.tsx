@@ -441,6 +441,8 @@ const registerHooks = (panels: readonly Panel[], on: On, options: PluginOptions)
 
   on("ui.render", { component: "AbovePrompt" }, async ($, e, next) => {
     if (headless) return next(e);
+    // Only these two surfaces have `Client`; mobile and vscode do not, so leave their drawing alone.
+    if (e.surface !== "terminal" && e.surface !== "desktop") return next(e);
     if (e.props.hasSurvey) return next(e);
 
     // Ticket 27 (SDD §2.8 "換邊三態"): no `agents` panel means no Pane was
@@ -475,6 +477,8 @@ const registerHooks = (panels: readonly Panel[], on: On, options: PluginOptions)
   // ceiling `command.run` already uses when it has no live viewport either.
   on("ui.render", { component: "Pane" }, async ($, e, next) => {
     if (headless) return next(e);
+    // Only these two surfaces have `Client`; mobile and vscode do not, so leave their drawing alone.
+    if (e.surface !== "terminal" && e.surface !== "desktop") return next(e);
     // Ticket 27: an explicit `bottom` is the one stored value with no Pane
     // to draw into (session.start never opened it), so this site yields.
     // Ticket 29 / 30: any other stored value (including auto/unset/right)
